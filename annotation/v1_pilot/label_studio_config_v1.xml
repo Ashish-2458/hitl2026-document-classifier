@@ -1,0 +1,29 @@
+<View>
+  <Header value="Document type of a scanned business page"/>
+  <Text name="instructions" value="Look at the whole page first, then choose the type that matches the page's main purpose. If two types fit, choose the main purpose and tick 'difficult'. Full guidelines: see Instructions."/>
+
+  <View style="display: flex; gap: 24px; align-items: flex-start;">
+    <View style="flex: 2;">
+      <Image name="image" value="$image" width="100%" maxWidth="700px" zoom="true" zoomControl="true"/>
+    </View>
+
+    <View style="flex: 1;">
+      <Header value="What type of document is this page?" size="5"/>
+      <Choices name="label" toName="image" choice="single" required="true">
+        <Choice value="Advertisement" alias="advertisement" hint="Promotes a product, brand or event: large images or logos, slogans, little continuous text."/>
+        <Choice value="Email" alias="email" hint="Printed electronic message: From / To / Sent / Subject fields, email addresses."/>
+        <Choice value="Form" alias="form" hint="Fields to fill in: labelled boxes, lines, check boxes (blank or filled)."/>
+        <Choice value="Invoice" alias="invoice" hint="Bill requesting payment: invoice number, itemised amounts, total due."/>
+        <Choice value="Letter" alias="letter" hint="Correspondence to a named recipient: date, address, 'Dear ...', closing and signature."/>
+        <Choice value="News article" alias="news article" hint="Published journalistic text: headline, columns, byline; newspaper, magazine or newsletter."/>
+        <Choice value="Presentation" alias="presentation" hint="Made for presenting to an audience: slide or overhead layout, title and short bullet points."/>
+        <Choice value="Resume" alias="resume" hint="One person's career: name at top, education, experience, publications."/>
+        <Choice value="Cannot determine" alias="cannot_determine" hint="Blank or unreadable page, or none of the eight types fits."/>
+      </Choices>
+
+      <Choices name="flag" toName="image" choice="multiple">
+        <Choice value="Difficult: I hesitated between two types" alias="difficult"/>
+      </Choices>
+    </View>
+  </View>
+</View>

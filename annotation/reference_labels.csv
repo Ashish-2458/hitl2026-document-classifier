@@ -1,0 +1,31 @@
+item_id,sample_id,round,group,gold,reference_label,prediction,confidence,n_words
+pilot_01,train-008627-0f812198a53b,pilot,clear,False,form,form,0.4289227535370755,271
+pilot_02,train-018749-3647132c7897,pilot,clear,False,news article,news article,0.5983080340760937,79
+pilot_03,train-021161-073fec68ce98,pilot,near-empty OCR,False,presentation,advertisement,0.2743351374569857,0
+pilot_04,train-021783-0b5133d2bf51,pilot,boundary: presentation/letter,False,presentation,letter,0.30588029540981215,198
+pilot_05,train-000661-6725d822f36a,pilot,boundary: news/advertisement,False,advertisement,news article,0.23852493698591895,229
+pilot_06,train-020656-c364d03024a5,pilot,boundary: presentation/letter,False,presentation,letter,0.3551268760422936,345
+main_01,train-015431-0df90eb7dc3c,main,clear,False,letter,letter,0.3924856460366638,68
+main_02,train-020613-e8e0cd10be1c,main,boundary: presentation/letter,False,presentation,letter,0.35145753970242766,348
+main_03,train-001642-2233ed6cc8eb,main,clear,False,advertisement,advertisement,0.3907768498352478,232
+main_04,train-014893-fdcaef205b10,main,boundary: presentation/letter,False,letter,presentation,0.3182217677381809,420
+main_05,train-018340-bb81b8a95d35,main,clear,False,news article,news article,0.44973654309148137,84
+main_06,train-015325-700b20f7be02,main,clear,False,letter,letter,0.41572433591844793,128
+main_07,train-020169-1f3ace5a6a78,main,clear,False,presentation,presentation,0.35507722391246566,132
+main_08,train-000908-cca35df5925b,main,clear,False,advertisement,advertisement,0.54826966921987,37
+main_09,train-018943-c67855853f7c,main,boundary: news/advertisement,False,news article,advertisement,0.18273879657328132,11
+main_10,train-007889-6f79b14f4db7,main,clear,False,form,form,0.39401157767664663,127
+main_11,train-005683-914bab4a6030,main,clear,True,email,email,0.6419897170801312,20
+main_12,train-019967-3efe48297e28,main,clear,False,presentation,presentation,0.39315210461005984,168
+main_13,train-024160-b0b1ea41325d,main,clear,False,resume,resume,0.856790425327251,415
+main_14,train-003961-bd95ce46736a,main,clear,False,email,email,0.7562392733538312,225
+main_15,train-008559-a9b48ae0909c,main,clear,False,form,form,0.5456465343655387,69
+main_16,train-020874-343b1c06531d,main,near-empty OCR,False,presentation,advertisement,0.2059018616907861,4
+main_17,train-020433-65e865830a7d,main,boundary: presentation/letter,False,presentation,letter,0.22558743714805687,45
+main_18,train-001232-138b67adc62b,main,boundary: news/advertisement,False,advertisement,news article,0.18089664466097746,100
+main_19,train-000069-15f321c5decd,main,near-empty OCR,False,advertisement,advertisement,0.3086087147075326,4
+main_20,train-011884-93f2c8cf1679,main,clear,False,invoice,invoice,0.5195748225648554,66
+main_21,train-018672-5cc626e34666,main,clear,False,news article,news article,0.38409755445444377,32
+main_22,train-025481-7f9cefcb88f4,main,clear,True,resume,resume,0.8702117178619038,477
+main_23,train-021387-54d55239537d,main,boundary: presentation/letter,False,presentation,letter,0.27555038810253474,86
+main_24,train-013606-bcc7d8fdaac9,main,clear,True,invoice,invoice,0.772394834067839,109

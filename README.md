@@ -18,7 +18,8 @@ We build a **human-assisted document classifier**: given the OCR text of a scann
 | # | Topic | Main notebook | Status |
 |---|---|---|---|
 | 0 | Baseline | [Baseline_01.ipynb](Baseline_01.ipynb) | done |
-| 1 | Active learning | [active_learning.ipynb](active_learning.ipynb) | done (submitted for Deliverable 1) |
+| 1 | Active learning | [active_learning.ipynb](active_learning.ipynb) | submitted |
+| 2 | Human annotation and quality evaluation | [annotation/annotation_quality.ipynb](annotation/annotation_quality.ipynb) | submitted |
 
 ## Repository structure
 
@@ -27,6 +28,14 @@ hitl2026-document-classifier/
 ├── README.md
 ├── Baseline_01.ipynb          # baseline: exploration, evaluation, error analysis, improvement
 ├── active_learning.ipynb      # Deliverable 1: active-learning experiment
+├── annotation/                # Deliverable 2: human annotation
+│   ├── annotation_specification.md   # task, labels, rules, change log (v1 → v2)
+│   ├── findings.md                   # what the pilot and main round taught us
+│   ├── annotation_quality.ipynb      # quality evaluation (main notebook)
+│   ├── annotation_prepare.ipynb      # selection of the 30 pages
+│   ├── reference_labels.csv          # RVL-CDIP labels of the selected pages
+│   ├── v1_pilot/, v2_main/           # Label Studio interface (XML) and instructions
+│   └── exports/                      # raw Label Studio exports (pilot + main round)
 └── data/prepared/rvl_cdip_small_300/
     └── dataset.csv            # OCR text, label and split of our 2,400 pages
 ```
@@ -47,6 +56,24 @@ hitl2026-document-classifier/
 | *All 1,924 labels (reference)* | *0.726* | |
 
 **Conclusion:** uncertainty sampling is slightly better than random only late in the process, and the gain is within the run-to-run variability. Diversity and representative sampling are worse than random because they select pages with empty or very short OCR text. For this task, handling pages without usable text matters more than the acquisition strategy.
+
+## Deliverable 2: Human annotation and quality evaluation
+
+**Main notebook:** [annotation/annotation_quality.ipynb](annotation/annotation_quality.ipynb) · **Annotation specification:** [annotation/annotation_specification.md](annotation/annotation_specification.md) · **Findings:** [annotation/findings.md](annotation/findings.md)
+
+- **Task:** label the document type of a scanned page (8 RVL-CDIP classes + *Cannot determine*, optional "not sure" flag) in Label Studio, from the page image only
+- **Pilot (guidelines v1):** 6 pages × 5 annotators → revised guidelines (v2): new rules (press releases, forms with amounts, advertorials), rotate button, more visible flag
+- **Main round (v2):** 24 pages (clear, boundary and near-empty OCR pages, 3 control items) × 3 annotators, one Label Studio project with 3 annotations per task (course script `configure_lstudio.py`)
+- **Interface:** [annotation/v2_main/label_studio_config_v2.xml](annotation/v2_main/label_studio_config_v2.xml) · instructions: [annotation/v2_main/label_studio_instructions_v2.html](annotation/v2_main/label_studio_instructions_v2.html) · exports: [annotation/exports/](annotation/exports/)
+
+| Measure | Main round |
+|---|---|
+| Accuracy against RVL-CDIP | 0.57 (pilot: 0.33) |
+| Fleiss' κ (3 annotators) | 0.42 |
+| Control items correct | 0/3, 3/3, 1/3 |
+| Majority vote accuracy (21 of 24 pages decided) | 0.67 |
+
+**Conclusion:** human labels reproduce the RVL-CDIP reference only moderately. The hardest classes follow dataset conventions rather than appearance (presentation, resume, form vs. invoice), and high agreement can still be wrong. Pages where annotators disagree are natural candidates for human review in the final system.
 
 ## Baseline results
 

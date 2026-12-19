@@ -1,0 +1,32 @@
+<View>
+  <Header value="Document type of a scanned business page"/>
+  <Text name="instructions" value="Look at the whole page first, then choose the type that matches the page's main purpose. Press releases count as Presentation. Use the rotate and zoom buttons if needed. Full guidelines: Instructions button (top right)."/>
+
+  <View style="display: flex; gap: 24px; align-items: flex-start;">
+    <View style="flex: 2;">
+      <Image name="image" value="$image" width="100%" maxWidth="700px" zoom="true" zoomControl="true" rotateControl="true"/>
+    </View>
+
+    <View style="flex: 1;">
+      <Header value="What type of document is this page?" size="5"/>
+
+      <View style="background: #FFF4D6; border-left: 4px solid #E0A100; padding: 6px 10px; margin: 6px 0 12px 0;">
+        <Choices name="flag" toName="image" choice="multiple">
+          <Choice value="I am not sure / I hesitated between two types" alias="difficult"/>
+        </Choices>
+      </View>
+
+      <Choices name="label" toName="image" choice="single" required="true">
+        <Choice value="Advertisement" alias="advertisement" hint="Promotes a product, brand, service or event: large images or logos, slogans; also magazine advertorials and order coupons."/>
+        <Choice value="Email" alias="email" hint="Printed electronic message: From / To / Sent / Subject fields, email addresses."/>
+        <Choice value="Form" alias="form" hint="Fields to fill in: labelled boxes, lines, check boxes (blank or filled), even if an amount of money appears."/>
+        <Choice value="Invoice" alias="invoice" hint="Bill from a seller requesting payment: invoice number, item lines with amounts, total due."/>
+        <Choice value="Letter" alias="letter" hint="Correspondence to a named recipient: date, address, 'Dear ...', closing and signature."/>
+        <Choice value="News article" alias="news article" hint="Published journalistic text: headline, columns, byline; newspaper, magazine or newsletter article."/>
+        <Choice value="Presentation" alias="presentation" hint="Material prepared to be presented to an audience: slides or overheads, title pages of talks, and press releases or prepared public statements."/>
+        <Choice value="Resume" alias="resume" hint="One person's career: name at top, education, experience, publications."/>
+        <Choice value="Cannot determine" alias="cannot_determine" hint="Blank or unreadable page, or none of the eight types fits."/>
+      </Choices>
+    </View>
+  </View>
+</View>
